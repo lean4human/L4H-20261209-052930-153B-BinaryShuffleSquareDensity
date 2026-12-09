@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the eligible words are 00 and 11. The Lean definition also includes the single empty word at n = 0, a finite extra index with no effect on the limit.",
+      "clause": "binary-domain-and-parity",
+      "conclusion": "For every positive half-length the first Finset filter selects exactly the words in the conditional sample Eₙ described in the paper.",
+      "definitions": "Identify false with 0 and true with 1. List.ofFn reads each of the 2n coordinates in order and List.count counts the occurrences of the specified bit.",
+      "dependencies": "The correspondence uses the complete enumeration List.ofFn, the two constructors of Bool and the natural-number parity of their counts summing to 2n.",
+      "hypotheses": "If c₁ is the number of ones and c₀ the number of zeros, then c₀ + c₁ = 2n. Thus evenness of c₁ implies evenness of c₀, and the Lean predicate implies evenness of c₁ upon taking bit = true.",
+      "nonvacuity": "The all-zero word belongs to Eₙ for every n because its zero count is 2n and its one count is zero. Thus the uniformly sampled set is nonempty.",
+      "quantifiers": "Conjecture 1.5 takes every positive integer n and words in {0,1} of length 2n. The function space includes every such word and uses n as the half-length.",
+      "scope_and_credit": "The sample condition comes from He, Huang, Nam and Thaper, Conjecture 1.5 on page 2 in both versions. Variations on Shuffle Squares §2.1 uses the equivalent even-letter-count definition for this sample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n is positive, neither part can be empty under the equality requirement. At n = 0 both lists are empty and the predicate holds for the empty word.",
+      "clause": "identical-ordered-subsequences",
+      "conclusion": "Equality of the resulting lists compares the letters at every corresponding rank, precisely the requirement of Definition 2.1. Conversely its index sets define a mask with equal mapped lists.",
+      "definitions": "List.finRange lists the 2n distinct positions in increasing order. Filtering by a mask and its Boolean complement preserves this order on each part.",
+      "dependencies": "The correspondence uses the order of List.finRange, the order-preserving filter and map operations, and Boolean complementation to exhaust the original word.",
+      "hypotheses": "The two lists of indices are disjoint and contain all positions between them. Equality of the mapped lists forces equal sizes, so each part has n positions. Conversely Definition 2.1 provides disjoint n-element parts, which exhaust the 2n positions.",
+      "nonvacuity": "For every n, a constant word admits a witness by giving the first n positions one mask value and the last n positions the other.",
+      "quantifiers": "For a given word the existential mask may depend on that word. One mask represents each ordered partition into disjoint complementary position sets.",
+      "scope_and_credit": "This is the ordinary shuffle square of Definition 2.1, page 3 in both preprints. Definition 2.2 studies reversed subsequences and the Grytczuk–Pawlik–Pleszczyński paper also studies permutation-related subsequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n ≥ 1, each choice of the first 2n−1 bits determines a unique last bit of the required parity, giving |Eₙ| = 2^(2n−1). At n = 0 both sets have cardinality one.",
+      "clause": "uniform-success-fraction",
+      "conclusion": "Adding the uniform masses of all successful words gives |Sₙ| divided by |Eₙ|. The numerator counts words and is independent of the number of masks for each word.",
+      "definitions": "Finset.univ contains each binary word once. The first filter computes Eₙ and the second computes its shuffle-square subset Sₙ. Casts to ℝ precede division.",
+      "dependencies": "Mathlib supplies finite enumeration of the function space, classical decidability for the filters and real division for the uniform probability ratio.",
+      "hypotheses": "Uniform sampling on Eₙ assigns mass 1 divided by its cardinality to each member. The event that a sampled word has some shuffle witness is exactly membership in Sₙ.",
+      "nonvacuity": "The all-zero word ensures the denominator is positive for every n. The numerator is at most the denominator since it is obtained by a second filter.",
+      "quantifiers": "For each n the universe ranges over all functions from the 2n positions to Bool. The two filters test each word once and impose no distribution on its possible masks.",
+      "scope_and_credit": "The uniform law is part of the four original authors’ Conjecture 1.5. The restatement in Variations §1 explicitly uses the fraction among the even words of the same length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The adjoined n = 0 term has ratio 1 and lies outside the eventually positive tail. The limit allows failing words at any finite length and controls their proportion for large n.",
+      "clause": "limit-at-positive-half-lengths",
+      "conclusion": "Footnote 1 defines w.h.p. as probability 1 − o(1). For the ratio pₙ, this means 1 − pₙ tends to zero, which is equivalent to the exact Lean limit pₙ → 1.",
+      "definitions": "The real-valued input sequence is the conditional success fraction. The neighborhood filter nhds (1 : ℝ) expresses convergence to the real number one.",
+      "dependencies": "The target depends on the previously defined ratio and the usual real topology in Mathlib. Convergence uses the standard natural atTop filter and no additional mathematical hypotheses.",
+      "hypotheses": "Every term is a well-defined uniform probability in [0,1]. Since the natural indices are cofinal and the positive half-lengths are eventually all indices, the source’s n ≥ 1 and the Lean indexing give the same limit assertion.",
+      "nonvacuity": "The conditional sample exists for every n and ℕ has arbitrarily large indices. For instance 0110 at n = 2 is even but fails the shuffle-square event, which compares full ordered subsequences.",
+      "quantifiers": "AtTop on ℕ means that for every positive real ε there is a threshold N such that for every n ≥ N the absolute difference between the success probability and 1 is less than ε.",
+      "scope_and_credit": "He, Huang, Nam and Thaper posed the conjecture in the 2021 preprint and repeated it in 2023. Their Theorems 1.3 and 1.4 establish a counting lower bound and a deletion bound, respectively. Grytczuk, Pawlik and Pleszczyński cite this conjecture as their reference [16] in 2024.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f98d24034c68df0a77aa78c117570aa55b045ee6163147cc7ed4d7f20801f934",
+  "repository": "lean4human/L4H-20261209-052930-153B-BinaryShuffleSquareDensity",
+  "reviewer_operation": "site-review-fxjiwqEzgJVcA-7wbSZiq_S7E5-6nnjjDzEciSC1QpQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses account for the entire statement of Conjecture 1.5 in both archived versions, its footnote and the shuffle-square definition it uses. At length 2n, parity of the ones is equivalent to parity of both counts. The two disjoint n-element index sets in Definition 2.1 give a Boolean mask, and conversely the complementary increasing lists from a valid mask each have n positions by equal lengths and exhaust 2n positions. The sample is nonempty, so the ratio of the two distinct-word counts is the uniform success probability. Its limit along natural half-lengths is one exactly when the failure probability tends to zero. Including n = 0 leaves that limit unchanged.",
+  "source_digest": "d7c8203b4b70b57937da15b2523fcf3d032c59fbdd7fdc53306540020fbbd1d1",
+  "target_id": "proposition"
+}
