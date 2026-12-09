@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-052930-153B-BinaryShuffleSquareDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $E_n$ be the set of binary words of length $2n$ with an even number of ones, and let $S_n$ be the subset of $E_n$ consisting of shuffle squares. A word is a shuffle square if its positions can be partitioned into two sets that give identical subsequences when each is read in increasing order. The conjecture asserts that a uniformly random word in $E_n$ is a shuffle square with probability tending to $1$ as $n$ tends to infinity. Equivalently, $\\displaystyle\\lim_{n\\to\\infty}\\frac{|S_n|}{|E_n|}=1$.",
+          "title": "He–Huang–Nam–Thaper Conjecture 1.5 on shuffle-square density among even binary words",
+          "value": "The conjecture asks whether even letter counts are asymptotically sufficient for a binary word to split into two identical subsequences."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，令 $E_n$ 为长度为 $2n$ 且含有偶数个 1 的二进制词的集合，令 $S_n$ 为其中交织平方词的集合。若一个词的位置可分为两组，分别按原顺序读取得到的两个子序列完全相同，则称该词为交织平方词。猜想断言，当 $n$ 趋于无穷时，从 $E_n$ 中均匀随机抽取的词是交织平方词的概率趋于 $1$。等价地，$\\displaystyle\\lim_{n\\to\\infty}\\frac{|S_n|}{|E_n|}=1$。",
+          "title": "偶二进制词中交织平方词的密度（He–Huang–Nam–Thaper 猜想 1.5）",
+          "value": "该猜想追问，在二进制词的长度趋向无穷时，两个字母均出现偶数次的词是否几乎都能拆成两个完全相同的子序列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xiaoyu He",
+          "Emily Huang",
+          "Ihyun Nam",
+          "Rishubh Thaper"
+        ],
+        "locator": "Shuffle Squares and Reverse Shuffle Squares, arXiv:2109.12455v1 (25 September 2021), §1, printed and PDF p. 2, Conjecture 1.5 and footnote 1. The wording and locator are identical in v2 (19 November 2023).",
+        "path": "README.md",
+        "prior_credit": "He, Huang, Nam and Thaper, Theorem 1.3, p. 2 of arXiv:2109.12455v1 and v2, proved the lower bound $\\binom{2n}{n}$ for the number of binary shuffle squares of length $2n$ for $n\\ge 1$, with strict inequality for $n\\ge 3$. Their Theorem 1.4 gives a high-probability bound on deletions to obtain a shuffle square from a uniform random binary word.",
+        "revision": "782545b75f2c10cd0cd455f2621abbca254ad0e3",
+        "sha256": "d7c8203b4b70b57937da15b2523fcf3d032c59fbdd7fdc53306540020fbbd1d1"
+      },
+      "state": "preparing",
+      "target_digest": "2a95af6d0c4f90be75a0b93010e25ea37b83739d8a8b3ada95ed67987cbaae56"
+    }
+  }
 }
