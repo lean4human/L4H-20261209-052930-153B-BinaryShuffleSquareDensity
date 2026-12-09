@@ -24,6 +24,30 @@
           "value": "该猜想追问，在二进制词的长度趋向无穷时，两个字母均出现偶数次的词是否几乎都能拆成两个完全相同的子序列。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 the empty word belongs to both counted sets. The source takes n ≥ 1, an eventual condition for atTop. At n = 1 the eligible words 00 and 11 are both shuffle squares.",
+        "correspondence": {
+          "conclusion": "The real proportion of words admitting the equal-subsequence partition converges to one as the half-length goes to infinity.",
+          "correspondence": "The parity filter has the same sample as the source. The mask condition and the two sorted index sets of Definition 2.1 are equivalent in both directions. The real cardinality ratio is the uniform success probability and its atTop limit expresses footnote 1.",
+          "definitions": "A function on Fin (2*n) encodes a binary word, parity selects the even sample, and a Boolean mask gives the two complementary subsequences in input order. The ratio counts successful words under the uniform law.",
+          "hypotheses": "The half-length is a positive integer in the source, and samples are uniform among words of length 2n with an even number of ones. The total length is even, so the zeros also occur an even number of times.",
+          "reviewer": "site-review-fxjiwqEzgJVcA-7wbSZiq_S7E5-6nnjjDzEciSC1QpQ",
+          "scope": "Conjecture 1.5 concerns ordinary shuffle squares in the full even binary sample. The cyclic anti-square question, ternary dihedral decomposition and permutation cover problems in Variations on Shuffle Squares have distinct domains or quantifiers.",
+          "source_statement": "Shuffle Squares and Reverse Shuffle Squares, arXiv:2109.12455v1 and v2, §1 page 2, Conjecture 1.5 and footnote 1. Definition 2.1 on page 3 defines the event."
+        },
+        "dependencies": "The frozen target elaborates under Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The finite conditional sample requires no upstream theorem.",
+        "domains": "The sequence uses natural half-lengths, Boolean words with 2n positions, and the real-valued proportion for each finite even sample.",
+        "evidence": {
+          "audit_sha256": "bc6b3423808c9e068ab3200b7b291b50df2a305018dcc6cfb0f0723e57b04929",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f98d24034c68df0a77aa78c117570aa55b045ee6163147cc7ed4d7f20801f934"
+        },
+        "nonvacuity": "The all-zero word is present at every half-length and splits evenly, so the conditional sample is nonempty and the real division always has a positive denominator.",
+        "preparer": "site-publication-782545b75f2c10cd0cd455f2621abbca254ad0e3",
+        "reviewer": "site-review-fxjiwqEzgJVcA-7wbSZiq_S7E5-6nnjjDzEciSC1QpQ",
+        "source_sha256": "d7c8203b4b70b57937da15b2523fcf3d032c59fbdd7fdc53306540020fbbd1d1",
+        "target_digest": "2a95af6d0c4f90be75a0b93010e25ea37b83739d8a8b3ada95ed67987cbaae56"
+      },
       "source": {
         "authors": [
           "Xiaoyu He",
@@ -37,7 +61,7 @@
         "revision": "782545b75f2c10cd0cd455f2621abbca254ad0e3",
         "sha256": "d7c8203b4b70b57937da15b2523fcf3d032c59fbdd7fdc53306540020fbbd1d1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2a95af6d0c4f90be75a0b93010e25ea37b83739d8a8b3ada95ed67987cbaae56"
     }
   }
