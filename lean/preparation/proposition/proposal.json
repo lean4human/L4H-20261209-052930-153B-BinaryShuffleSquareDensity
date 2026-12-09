@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $E_n$ be the set of binary words of length $2n$ with an even number of ones",
+      "id": "binary-domain-and-parity",
+      "lean_fragment": "def BinaryShuffleDensity.IsEven {n : ℕ} (word : Fin (2 * n) → Bool) : Prop :=\n  ∀ bit : Bool, Even ((List.ofFn word).count bit)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A word is a shuffle square if its positions can be partitioned into two sets that give identical subsequences when each is read in increasing order.",
+      "id": "identical-ordered-subsequences",
+      "lean_fragment": "∃ side : Fin (2 * n) → Bool,\n    let positions := List.finRange (2 * n)\n    ((positions.filter side).map word) = ((positions.filter fun i => !side i).map word)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each sample is uniform over $E_n$ at length $2n$.",
+      "id": "uniform-success-fraction",
+      "lean_fragment": "let words : Finset (Fin (2 * n) → Bool) := Finset.univ\n  let evenWords := words.filter (fun word => BinaryShuffleDensity.IsEven (n := n) word)\n  let shuffleSquares := evenWords.filter (fun word =>\n    BinaryShuffleDensity.IsShuffleSquare (n := n) word)\n  exact (shuffleSquares.card : ℝ) / (evenWords.card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that a uniformly random word in $E_n$ is a shuffle square with probability tending to $1$ as $n$ tends to infinity. Equivalently, $\\displaystyle\\lim_{n\\to\\infty}\\frac{|S_n|}{|E_n|}=1$.",
+      "id": "limit-at-positive-half-lengths",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Filter.Tendsto BinaryShuffleDensity.proportion Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-782545b75f2c10cd0cd455f2621abbca254ad0e3",
+  "reading": {
+    "en": {
+      "contribution": "Determine whether the fraction of length-2n even binary words that split into two identical ordered subsequences tends to one.",
+      "credit": "Xiaoyu He, Emily Huang, Ihyun Nam and Rishubh Thaper posed Conjecture 1.5 in arXiv:2109.12455v1 in 2021, and v2 retains it. Their Theorems 1.3 and 1.4 give partial bounds. Grytczuk, Pawlik and Pleszczyński restate the conjecture and credit the original paper in arXiv:2308.13882v2.",
+      "motivation": "Matching the two subsequences forces every letter count to be even. The conjecture asks whether this parity condition is asymptotically sufficient for a typical binary word.",
+      "statement": "For each integer $n\\ge 1$, let $E_n$ be the set of binary words of length $2n$ with an even number of ones, and let $S_n$ be the subset of $E_n$ consisting of shuffle squares. A word is a shuffle square if its positions can be partitioned into two sets that give identical subsequences when each is read in increasing order. The conjecture asserts that a uniformly random word in $E_n$ is a shuffle square with probability tending to $1$ as $n$ tends to infinity. Equivalently, $\\displaystyle\\lim_{n\\to\\infty}\\frac{|S_n|}{|E_n|}=1$.",
+      "title": "He–Huang–Nam–Thaper Conjecture 1.5 on shuffle-square density among even binary words"
+    },
+    "zh": {
+      "contribution": "判定长度为 2n 的偶二进制词中，能拆成两个按原顺序读取且完全相同的子序列的词所占比例是否趋于一。",
+      "credit": "Xiaoyu He、Emily Huang、Ihyun Nam 和 Rishubh Thaper 于 2021 年在 arXiv:2109.12455v1 提出猜想 1.5，2023 年的 v2 保留了同一猜想。原论文定理 1.3 和 1.4 分别给出计数下界和删字界。Grytczuk、Pawlik 和 Pleszczyński 在 arXiv:2308.13882v2 重述并注明出处。",
+      "motivation": "交织平方词的每种字母都出现偶数次。猜想追问，当词长趋于无穷时，这个奇偶性条件是否对几乎所有偶二进制词都足够。",
+      "statement": "对每个整数 $n\\ge 1$，令 $E_n$ 为长度为 $2n$ 且含有偶数个 1 的二进制词的集合，令 $S_n$ 为其中交织平方词的集合。若一个词的位置可分为两组，分别按原顺序读取得到的两个子序列完全相同，则称该词为交织平方词。猜想断言，当 $n$ 趋于无穷时，从 $E_n$ 中均匀随机抽取的词是交织平方词的概率趋于 $1$。等价地，$\\displaystyle\\lim_{n\\to\\infty}\\frac{|S_n|}{|E_n|}=1$。",
+      "title": "偶二进制词中交织平方词的密度（He–Huang–Nam–Thaper 猜想 1.5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-052930-153B-BinaryShuffleSquareDensity",
+  "review_scope": {
+    "boundary_cases": "At n = 0 the empty word belongs to both counted sets. The source takes n ≥ 1, an eventual condition for atTop. At n = 1 the eligible words 00 and 11 are both shuffle squares.",
+    "correspondence": {
+      "conclusion": "The real proportion of words admitting the equal-subsequence partition converges to one as the half-length goes to infinity.",
+      "correspondence": "The parity filter has the same sample as the source. The mask condition and the two sorted index sets of Definition 2.1 are equivalent in both directions. The real cardinality ratio is the uniform success probability and its atTop limit expresses footnote 1.",
+      "definitions": "A function on Fin (2*n) encodes a binary word, parity selects the even sample, and a Boolean mask gives the two complementary subsequences in input order. The ratio counts successful words under the uniform law.",
+      "hypotheses": "The half-length is a positive integer in the source, and samples are uniform among words of length 2n with an even number of ones. The total length is even, so the zeros also occur an even number of times.",
+      "reviewer": "site-review-fxjiwqEzgJVcA-7wbSZiq_S7E5-6nnjjDzEciSC1QpQ",
+      "scope": "Conjecture 1.5 concerns ordinary shuffle squares in the full even binary sample. The cyclic anti-square question, ternary dihedral decomposition and permutation cover problems in Variations on Shuffle Squares have distinct domains or quantifiers.",
+      "source_statement": "Shuffle Squares and Reverse Shuffle Squares, arXiv:2109.12455v1 and v2, §1 page 2, Conjecture 1.5 and footnote 1. Definition 2.1 on page 3 defines the event."
+    },
+    "dependencies": "The frozen target elaborates under Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The finite conditional sample requires no upstream theorem.",
+    "domains": "The sequence uses natural half-lengths, Boolean words with 2n positions, and the real-valued proportion for each finite even sample.",
+    "nonvacuity": "The all-zero word is present at every half-length and splits evenly, so the conditional sample is nonempty and the real division always has a positive denominator.",
+    "preparer": "site-publication-782545b75f2c10cd0cd455f2621abbca254ad0e3",
+    "reviewer": "site-review-fxjiwqEzgJVcA-7wbSZiq_S7E5-6nnjjDzEciSC1QpQ",
+    "source_sha256": "d7c8203b4b70b57937da15b2523fcf3d032c59fbdd7fdc53306540020fbbd1d1",
+    "target_digest": "2a95af6d0c4f90be75a0b93010e25ea37b83739d8a8b3ada95ed67987cbaae56"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xiaoyu He",
+      "Emily Huang",
+      "Ihyun Nam",
+      "Rishubh Thaper"
+    ],
+    "locator": "Shuffle Squares and Reverse Shuffle Squares, arXiv:2109.12455v1 (25 September 2021), §1, printed and PDF p. 2, Conjecture 1.5 and footnote 1. The wording and locator are identical in v2 (19 November 2023).",
+    "path": "README.md",
+    "prior_credit": "He, Huang, Nam and Thaper, Theorem 1.3, p. 2 of arXiv:2109.12455v1 and v2, proved the lower bound $\\binom{2n}{n}$ for the number of binary shuffle squares of length $2n$ for $n\\ge 1$, with strict inequality for $n\\ge 3$. Their Theorem 1.4 gives a high-probability bound on deletions to obtain a shuffle square from a uniform random binary word.",
+    "revision": "782545b75f2c10cd0cd455f2621abbca254ad0e3",
+    "sha256": "d7c8203b4b70b57937da15b2523fcf3d032c59fbdd7fdc53306540020fbbd1d1"
+  },
+  "source_digest": "d7c8203b4b70b57937da15b2523fcf3d032c59fbdd7fdc53306540020fbbd1d1",
+  "sources": {
+    "README.md": {
+      "sha256": "d7c8203b4b70b57937da15b2523fcf3d032c59fbdd7fdc53306540020fbbd1d1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Nat.Even\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Topology.Instances.Real.Lemmas\n\n/-- A binary word of length `2 * n` is even when both letter counts are even. -/\ndef BinaryShuffleDensity.IsEven {n : ℕ} (word : Fin (2 * n) → Bool) : Prop :=\n  ∀ bit : Bool, Even ((List.ofFn word).count bit)\n\n/-- A mask partitions the positions into two subsequences read in increasing order. -/\ndef BinaryShuffleDensity.IsShuffleSquare {n : ℕ} (word : Fin (2 * n) → Bool) : Prop :=\n  ∃ side : Fin (2 * n) → Bool,\n    let positions := List.finRange (2 * n)\n    ((positions.filter side).map word) = ((positions.filter fun i => !side i).map word)\n\n/-- The fraction of even binary words of length `2 * n` that are shuffle squares. -/\nnoncomputable def BinaryShuffleDensity.proportion (n : ℕ) : ℝ := by\n  classical\n  let words : Finset (Fin (2 * n) → Bool) := Finset.univ\n  let evenWords := words.filter (fun word => BinaryShuffleDensity.IsEven (n := n) word)\n  let shuffleSquares := evenWords.filter (fun word =>\n    BinaryShuffleDensity.IsShuffleSquare (n := n) word)\n  exact (shuffleSquares.card : ℝ) / (evenWords.card : ℝ)\n\n/-- He, Huang, Nam and Thaper, Conjecture 1.5 of arXiv:2109.12455v1, §1, p. 2. -/\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto BinaryShuffleDensity.proportion Filter.atTop (nhds (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "2a95af6d0c4f90be75a0b93010e25ea37b83739d8a8b3ada95ed67987cbaae56"
+  },
+  "target_id": "proposition"
+}
